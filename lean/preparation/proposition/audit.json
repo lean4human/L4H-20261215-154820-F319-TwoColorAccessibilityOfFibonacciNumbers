@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单色染色可直接取连续正整数，各步差均为一。",
+      "clause": "palette",
+      "conclusion": "每种染色都必须允许全部指定长度的同色差序列。",
+      "definitions": "自然数到二元有限类型的函数表示每个整数的唯一颜色。",
+      "dependencies": "二元有限类型恰好提供两种可用颜色，未施加满射要求。",
+      "hypotheses": "原染色在零处可任意延拓，所选数列中只出现正数。",
+      "nonvacuity": "恒取首色的函数给出非空染色域和任意长的实例。",
+      "quantifiers": "遍历正整数上的任意二染色，颜色可以只用其中一种。",
+      "scope_and_credit": "第二段的二色结论沿用第一段可达性的全称染色定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两项恰有一次差值检查，一项和空序列本来就自动满足。",
+      "clause": "length",
+      "conclusion": "每个给定长度都要实际找到一组对应的有限项。",
+      "definitions": "可达性指任意长的有限差序列，序列可以随所需长度改变。",
+      "dependencies": "自然数次序给出无界长度，长数列取前缀保留相邻差性质。",
+      "hypotheses": "排除一项长度后按正整数约定从两项开始。",
+      "nonvacuity": "二和三都是许可长度，且任意许可长度仍可再增一。",
+      "quantifiers": "任意染色固定后，全称量化每个至少为二的自然长度。",
+      "scope_and_credit": "原可达性定义不要求同一无限序列统一见证所有长度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零下标的第一项也要求是正整数，不会查询零的颜色。",
+      "clause": "sequence",
+      "conclusion": "同色性落实到全部选中整数，前缀外的值无关。",
+      "definitions": "项函数按从零开始的下标列出指定长度的前缀。",
+      "dependencies": "有限序列任意补全为自然数函数，反向截取前缀即可恢复。",
+      "hypotheses": "每个有效下标的项都严格为正且其颜色等于共同颜色。",
+      "nonvacuity": "常值染色时可取项为下标加一，共同颜色取该常值。",
+      "quantifiers": "每个长度存在一个项函数和一个贯穿所有项的共同颜色。",
+      "scope_and_credit": "与定义段里同色序列的下标约定相差一次起点平移。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度二时只查第零项与第一项之间的一次跳跃。",
+      "clause": "adjacency",
+      "conclusion": "共有长度减一次严格递增的合法跳跃，允许相邻差不同。",
+      "definitions": "后一项下标严格小于长度，恰等价于该步仍在前缀内。",
+      "dependencies": "自然数的后继与小于关系确定相邻位置的正确范围。",
+      "hypotheses": "全称条件仅对有后继的已选项生效，末项不再向后延长。",
+      "nonvacuity": "连续正整数给出每个相邻位置均满足步长限制的例子。",
+      "quantifiers": "遍历首项到倒数第二项的全部下标，每步都要满足同一关系。",
+      "scope_and_credit": "原定义从一开始数，这里平移一次下标保留了全部相邻对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指标一与二都给出单位差，重复表示同一数不影响存在性。",
+      "clause": "gaps",
+      "conclusion": "所有相邻差均为正斐波那契数，步长可以随位置变化。",
+      "definitions": "后项为前项加某一正指标的斐波那契数，直接表达差属于允许集合。",
+      "dependencies": "严格序与自然数加法让相邻差的集合判定可以双向改写。",
+      "hypotheses": "强制前项小于后项，避免自然数截断减法造成伪见证。",
+      "nonvacuity": "正整数一、二、四的两个相邻差分别为一和二，均被允许。",
+      "quantifiers": "每对相邻项各有自己的正指标，不强求同一个指标。",
+      "scope_and_credit": "讨论第一段只要求相邻差属于集合，没有等差要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小允许数是一，零不作为连续两项的差。",
+      "clause": "fibonacci",
+      "conclusion": "所有允许的单位差和更大斐波那契差都有对应正索引。",
+      "definitions": "标准数列从零和一出发，限制正指标正好得到正斐波那契数集。",
+      "dependencies": "使用固定数学库自然数斐波那契函数的基值和两项递推。",
+      "hypotheses": "零指标被排除，因而不允许靠重复同一个整数延长序列。",
+      "nonvacuity": "正指标三给出二，故还存在大于一的合法间隔。",
+      "quantifiers": "每个所选正指标都在标准递推数列的自然数索引中。",
+      "scope_and_credit": "正文针对正数集的二色可达性，与两色文献的正整数约定一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8db513a9dd5b245c36805ca405f28fb12746dc12be033ee6a4b8c6e6d0463261",
+  "repository": "lean4human/L4H-20261215-154820-F319-TwoColorAccessibilityOfFibonacciNumbers",
+  "reviewer_operation": "site-review-DbGVXrfEp2lUmAIt6WRnNYEPJWFiz1TDmHSupMRud2M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "正文将正整数的可达性定义应用于二染色。选择函数前缀能表示每个有限序列，要求同一颜色与每项正性。每步严格增加一个正指标斐波那契数，因而精确给出差属于允许集合。所有长度分别取全称量词。",
+  "source_digest": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319",
+  "target_id": "proposition"
+}
