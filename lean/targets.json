@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-154820-F319-TwoColorAccessibilityOfFibonacciNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ba60a64aa147ceb798fba6c19c98f67261d05d145abbee1b42ad83f139b8b6e8",
+      "source": {
+        "revision": "38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
+        "path": "README.md",
+        "sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319",
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson"
+        ],
+        "locator": "Open Problem Garden, node 1825, Discussion, second paragraph [LR1], with the definition in the first paragraph",
+        "prior_credit": "Open Problem Garden attributes two-color accessibility to Bruce M. Landman and Aaron Robertson in Avoiding Monochromatic Sequences With Special Gaps."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every coloring of the positive integers with two available colors and every integer $k\\ge 2$, there exist positive integers $x_1<\\cdots<x_k$ of one color such that $x_{i+1}-x_i$ is a Fibonacci number whenever $1\\le i<k$.",
+          "title": "Two-color accessibility of the Fibonacci numbers",
+          "value": "The target records the guarantee for two colors with no restriction on length. Each step may use a different Fibonacci number."
+        },
+        "zh": {
+          "statement": "对于正整数集的任意二染色及任意整数 $k\\ge 2$，存在同色正整数 $x_1<\\cdots<x_k$，使得对每个 $1\\le i<k$，相邻差 $x_{i+1}-x_i$ 都是斐波那契数。",
+          "title": "斐波那契数集的二色可达性",
+          "value": "命题记录二染色下必有任意长的同色序列，每一步都可选用不同的斐波那契数作为间隔。"
+        }
+      }
+    }
+  }
 }
