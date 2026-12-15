@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2-accessible",
+      "id": "palette",
+      "lean_fragment": "∀ c : ℕ → Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for any $ k\\in \\mathbb{N}\\backslash \\{ 1\\} $",
+      "id": "length",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a monochromatic sequence $ \\{ x_1,x_2,\\ldots ,x_k\\} $",
+      "id": "sequence",
+      "lean_fragment": "∃ (x : ℕ → ℕ) (a : Fin 2),\n      (∀ i < k, 0 < x i ∧ c (x i) = a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all $ i\\in \\{ 1,2,\\ldots ,k-1\\} $",
+      "id": "adjacency",
+      "lean_fragment": "∀ i : ℕ, i + 1 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ x_{i+1}-x_i \\in S $",
+      "id": "gaps",
+      "lean_fragment": "x i < x (i + 1) ∧ ∃ j : ℕ, 0 < j ∧ x (i + 1) = x i + Nat.fib j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set of Fibonacci numbers $ F $",
+      "id": "fibonacci",
+      "lean_fragment": "∃ j : ℕ, 0 < j ∧ x (i + 1) = x i + Nat.fib j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
+  "reading": {
+    "en": {
+      "contribution": "The target records the guarantee for two colors with no restriction on length. Each step may use a different Fibonacci number.",
+      "credit": "Open Problem Garden attributes two-color accessibility to Bruce M. Landman and Aaron Robertson in Avoiding Monochromatic Sequences With Special Gaps.",
+      "motivation": "The two-color theorem identifies how much monochromatic structure is forced before a third color becomes available.",
+      "statement": "For every coloring of the positive integers with two available colors and every integer $k\\ge 2$, there exist positive integers $x_1<\\cdots<x_k$ of one color such that $x_{i+1}-x_i$ is a Fibonacci number whenever $1\\le i<k$.",
+      "title": "Two-color accessibility of the Fibonacci numbers"
+    },
+    "zh": {
+      "contribution": "命题记录二染色下必有任意长的同色序列，每一步都可选用不同的斐波那契数作为间隔。",
+      "credit": "Open Problem Garden 将二色可达性结论归于 Bruce M. Landman 和 Aaron Robertson 的论文 Avoiding Monochromatic Sequences With Special Gaps。",
+      "motivation": "要理解第三种颜色为何改变问题的答案，先要明确只有两种颜色时必然出现哪些同色序列。",
+      "statement": "对于正整数集的任意二染色及任意整数 $k\\ge 2$，存在同色正整数 $x_1<\\cdots<x_k$，使得对每个 $1\\le i<k$，相邻差 $x_{i+1}-x_i$ 都是斐波那契数。",
+      "title": "斐波那契数集的二色可达性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-154820-F319-TwoColorAccessibilityOfFibonacciNumbers",
+  "review_scope": {
+    "boundary_cases": "Length two requires a single positive gap. Length one is excluded by the archived definition. Both positive indices giving Fibonacci value one are harmless. A zero gap and a repeated term are excluded.",
+    "correspondence": {
+      "conclusion": "There is a strictly increasing monochromatic sequence of the prescribed length with all successive differences in the allowed set.",
+      "correspondence": "Positions one through k correspond to natural indices zero through k minus one. A finite witness extends to a total function with arbitrary unused values. Conversely restriction to the first k entries gives the required finite witness. Prefixes preserve every condition.",
+      "definitions": "A monochromatic sequence takes a single color a on its first k terms. Each successive term is the preceding term plus a positive-index Fibonacci number. The index is chosen separately at each step.",
+      "hypotheses": "Every two-coloring and every integer length at least two are quantified before the witnesses. The author manuscript lists the distinct Fibonacci values starting with one and two. The set of values agrees with Mathlib at positive indices.",
+      "reviewer": "site-review-DbGVXrfEp2lUmAIt6WRnNYEPJWFiz1TDmHSupMRud2M",
+      "scope": "This is the qualitative assertion in the discussion. The quantitative bound in Proposition 2.7, the three-color question, and the six-color obstruction are separate claims.",
+      "source_statement": "The second paragraph applies the definition in the first paragraph to the positive Fibonacci numbers and a palette of two colors."
+    },
+    "dependencies": "Mathlib.Data.Nat.Fib.Basic supplies the Fibonacci sequence. Lemma 2.1 gives the written argument for this specialization. Its conclusion is not assumed in the Lean target.",
+    "domains": "Two colors are represented by Fin 2. A coloring on positive integers extends arbitrarily to zero. The positivity condition prevents that extra value from affecting any sequence.",
+    "nonvacuity": "The constant coloring admits all consecutive positive integers. For coloring by parity, a progression of step two has one color and every gap is Fibonacci.",
+    "preparer": "site-publication-38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
+    "reviewer": "site-review-DbGVXrfEp2lUmAIt6WRnNYEPJWFiz1TDmHSupMRud2M",
+    "source_sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319",
+    "target_digest": "ba60a64aa147ceb798fba6c19c98f67261d05d145abbee1b42ad83f139b8b6e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce M. Landman",
+      "Aaron Robertson"
+    ],
+    "locator": "Open Problem Garden, node 1825, Discussion, second paragraph [LR1], with the definition in the first paragraph",
+    "path": "README.md",
+    "prior_credit": "Open Problem Garden attributes two-color accessibility to Bruce M. Landman and Aaron Robertson in Avoiding Monochromatic Sequences With Special Gaps.",
+    "revision": "38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
+    "sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319"
+  },
+  "source_digest": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319",
+  "sources": {
+    "README.md": {
+      "sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℕ → Fin 2, ∀ k : ℕ, 2 ≤ k →\n    ∃ (x : ℕ → ℕ) (a : Fin 2),\n      (∀ i < k, 0 < x i ∧ c (x i) = a) ∧\n      ∀ i : ℕ, i + 1 < k →\n        x i < x (i + 1) ∧ ∃ j : ℕ, 0 < j ∧ x (i + 1) = x i + Nat.fib j\n",
+    "state": "preparing",
+    "target_digest": "ba60a64aa147ceb798fba6c19c98f67261d05d145abbee1b42ad83f139b8b6e8"
+  },
+  "target_id": "proposition"
+}

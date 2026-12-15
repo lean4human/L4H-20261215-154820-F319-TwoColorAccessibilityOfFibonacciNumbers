@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ba60a64aa147ceb798fba6c19c98f67261d05d145abbee1b42ad83f139b8b6e8",
-      "source": {
-        "revision": "38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
-        "path": "README.md",
-        "sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319",
-        "authors": [
-          "Bruce M. Landman",
-          "Aaron Robertson"
-        ],
-        "locator": "Open Problem Garden, node 1825, Discussion, second paragraph [LR1], with the definition in the first paragraph",
-        "prior_credit": "Open Problem Garden attributes two-color accessibility to Bruce M. Landman and Aaron Robertson in Avoiding Monochromatic Sequences With Special Gaps."
-      },
       "reading": {
         "en": {
           "statement": "For every coloring of the positive integers with two available colors and every integer $k\\ge 2$, there exist positive integers $x_1<\\cdots<x_k$ of one color such that $x_{i+1}-x_i$ is a Fibonacci number whenever $1\\le i<k$.",
@@ -36,7 +23,44 @@
           "title": "斐波那契数集的二色可达性",
           "value": "命题记录二染色下必有任意长的同色序列，每一步都可选用不同的斐波那契数作为间隔。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Length two requires a single positive gap. Length one is excluded by the archived definition. Both positive indices giving Fibonacci value one are harmless. A zero gap and a repeated term are excluded.",
+        "correspondence": {
+          "conclusion": "There is a strictly increasing monochromatic sequence of the prescribed length with all successive differences in the allowed set.",
+          "correspondence": "Positions one through k correspond to natural indices zero through k minus one. A finite witness extends to a total function with arbitrary unused values. Conversely restriction to the first k entries gives the required finite witness. Prefixes preserve every condition.",
+          "definitions": "A monochromatic sequence takes a single color a on its first k terms. Each successive term is the preceding term plus a positive-index Fibonacci number. The index is chosen separately at each step.",
+          "hypotheses": "Every two-coloring and every integer length at least two are quantified before the witnesses. The author manuscript lists the distinct Fibonacci values starting with one and two. The set of values agrees with Mathlib at positive indices.",
+          "reviewer": "site-review-DbGVXrfEp2lUmAIt6WRnNYEPJWFiz1TDmHSupMRud2M",
+          "scope": "This is the qualitative assertion in the discussion. The quantitative bound in Proposition 2.7, the three-color question, and the six-color obstruction are separate claims.",
+          "source_statement": "The second paragraph applies the definition in the first paragraph to the positive Fibonacci numbers and a palette of two colors."
+        },
+        "dependencies": "Mathlib.Data.Nat.Fib.Basic supplies the Fibonacci sequence. Lemma 2.1 gives the written argument for this specialization. Its conclusion is not assumed in the Lean target.",
+        "domains": "Two colors are represented by Fin 2. A coloring on positive integers extends arbitrarily to zero. The positivity condition prevents that extra value from affecting any sequence.",
+        "evidence": {
+          "audit_sha256": "58f347b63f67cdf4b5b269487fcfe4e999e6443aef64952b86b8220256e437f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8db513a9dd5b245c36805ca405f28fb12746dc12be033ee6a4b8c6e6d0463261"
+        },
+        "nonvacuity": "The constant coloring admits all consecutive positive integers. For coloring by parity, a progression of step two has one color and every gap is Fibonacci.",
+        "preparer": "site-publication-38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
+        "reviewer": "site-review-DbGVXrfEp2lUmAIt6WRnNYEPJWFiz1TDmHSupMRud2M",
+        "source_sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319",
+        "target_digest": "ba60a64aa147ceb798fba6c19c98f67261d05d145abbee1b42ad83f139b8b6e8"
+      },
+      "source": {
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson"
+        ],
+        "locator": "Open Problem Garden, node 1825, Discussion, second paragraph [LR1], with the definition in the first paragraph",
+        "path": "README.md",
+        "prior_credit": "Open Problem Garden attributes two-color accessibility to Bruce M. Landman and Aaron Robertson in Avoiding Monochromatic Sequences With Special Gaps.",
+        "revision": "38aa520afd0f43e68e1347601a01e2dafc7ebfbb",
+        "sha256": "d210adcc2d6f4282ca969055028f8a916ed0f6629407a5433677c30ddf60d319"
+      },
+      "state": "ready",
+      "target_digest": "ba60a64aa147ceb798fba6c19c98f67261d05d145abbee1b42ad83f139b8b6e8"
     }
   }
 }
